@@ -13,123 +13,220 @@
         body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #0a0a0a; color: #e0e0e0; line-height: 1.6; }
         .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
         
+        /* Nav */
+        nav { display: flex; justify-content: space-between; align-items: center; padding: 20px 0; border-bottom: 1px solid #111; }
+        nav .logo { font-size: 1.3rem; font-weight: 700; color: #00ff88; }
+        nav .links a { color: #888; text-decoration: none; margin-left: 24px; transition: color 0.2s; }
+        nav .links a:hover { color: #00ff88; }
+        
         /* Hero */
-        .hero { text-align: center; padding: 100px 0 60px; }
-        .hero h1 { font-size: 3rem; background: linear-gradient(135deg, #00ff88, #00aaff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 20px; }
-        .hero p { font-size: 1.3rem; color: #888; max-width: 600px; margin: 0 auto; }
+        .hero { text-align: center; padding: 80px 0 40px; }
+        .hero h1 { font-size: 2.8rem; background: linear-gradient(135deg, #00ff88, #00aaff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 16px; }
+        .hero p { font-size: 1.2rem; color: #888; max-width: 600px; margin: 0 auto 30px; }
+        
+        /* CTA buttons */
+        .hero-cta { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
         
         /* Cards */
-        .tools { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 30px; padding: 40px 0; }
-        .tool-card { background: #111; border: 1px solid #222; border-radius: 16px; padding: 40px; transition: all 0.3s; }
+        .tools { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 24px; padding: 40px 0; }
+        .tool-card { background: #111; border: 1px solid #222; border-radius: 16px; padding: 32px; transition: all 0.3s; position: relative; }
         .tool-card:hover { border-color: #00ff88; transform: translateY(-4px); box-shadow: 0 10px 40px rgba(0,255,136,0.1); }
-        .tool-card .badge { display: inline-block; background: #00ff8820; color: #00ff88; padding: 4px 12px; border-radius: 20px; font-size: 0.8rem; margin-bottom: 16px; }
-        .tool-card h2 { font-size: 1.5rem; margin-bottom: 12px; }
-        .tool-card p { color: #888; margin-bottom: 20px; }
-        .tool-card .features { list-style: none; margin-bottom: 24px; }
-        .tool-card .features li { padding: 6px 0; color: #aaa; }
+        .tool-card .badge { display: inline-block; background: #00ff8820; color: #00ff88; padding: 4px 12px; border-radius: 20px; font-size: 0.8rem; margin-bottom: 12px; }
+        .tool-card .badge.paid { background: #ff880020; color: #ff8800; }
+        .tool-card h2 { font-size: 1.4rem; margin-bottom: 10px; }
+        .tool-card p { color: #888; margin-bottom: 16px; font-size: 0.95rem; }
+        .tool-card .features { list-style: none; margin-bottom: 20px; }
+        .tool-card .features li { padding: 4px 0; color: #aaa; font-size: 0.9rem; }
         .tool-card .features li::before { content: "✓ "; color: #00ff88; }
-        .btn { display: inline-block; padding: 12px 24px; border-radius: 8px; text-decoration: none; font-weight: 600; transition: all 0.2s; }
+        .tool-card .price { color: #00ff88; font-size: 1.1rem; font-weight: 600; margin-bottom: 16px; }
+        .tool-card .price span { color: #666; font-size: 0.85rem; font-weight: 400; }
+        
+        .btn { display: inline-block; padding: 10px 20px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 0.9rem; transition: all 0.2s; }
         .btn-primary { background: #00ff88; color: #000; }
         .btn-primary:hover { background: #00cc6e; }
         .btn-outline { border: 1px solid #333; color: #e0e0e0; }
         .btn-outline:hover { border-color: #00ff88; color: #00ff88; }
         
-        /* Stats */
-        .stats { display: flex; justify-content: center; gap: 60px; padding: 60px 0; text-align: center; }
-        .stat h3 { font-size: 2.5rem; color: #00ff88; }
-        .stat p { color: #666; font-size: 0.9rem; }
+        /* How it works */
+        .how { padding: 60px 0; text-align: center; }
+        .how h2 { font-size: 2rem; margin-bottom: 40px; }
+        .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 30px; }
+        .step { padding: 20px; }
+        .step .num { font-size: 2.5rem; color: #00ff88; font-weight: 700; }
+        .step h3 { margin: 10px 0; }
+        .step p { color: #888; font-size: 0.9rem; }
         
-        /* CTA */
-        .cta { text-align: center; padding: 80px 0; }
-        .cta h2 { font-size: 2rem; margin-bottom: 16px; }
-        .cta p { color: #888; margin-bottom: 24px; }
+        /* Pricing */
+        .pricing { padding: 60px 0; text-align: center; }
+        .pricing h2 { font-size: 2rem; margin-bottom: 40px; }
+        .plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; max-width: 900px; margin: 0 auto; }
+        .plan { background: #111; border: 1px solid #222; border-radius: 16px; padding: 32px; text-align: center; }
+        .plan.featured { border-color: #00ff88; }
+        .plan h3 { font-size: 1.3rem; margin-bottom: 8px; }
+        .plan .price-big { font-size: 2.5rem; font-weight: 700; color: #00ff88; }
+        .plan .price-big span { font-size: 1rem; color: #666; }
+        .plan ul { list-style: none; margin: 20px 0; text-align: left; }
+        .plan ul li { padding: 6px 0; color: #aaa; }
+        .plan ul li::before { content: "✓ "; color: #00ff88; }
+        
+        /* Lead form */
+        .lead { padding: 60px 0; text-align: center; }
+        .lead h2 { font-size: 2rem; margin-bottom: 12px; }
+        .lead p { color: #888; margin-bottom: 24px; }
+        .lead-form { display: flex; gap: 12px; justify-content: center; max-width: 500px; margin: 0 auto; flex-wrap: wrap; }
+        .lead-form input { flex: 1; min-width: 200px; padding: 12px 16px; border-radius: 8px; border: 1px solid #333; background: #111; color: #e0e0e0; font-size: 1rem; }
+        .lead-form input:focus { outline: none; border-color: #00ff88; }
         
         /* Footer */
-        footer { text-align: center; padding: 40px 0; color: #444; border-top: 1px solid #111; }
+        footer { text-align: center; padding: 40px 0; color: #444; border-top: 1px solid #111; font-size: 0.9rem; }
         
         @media (max-width: 768px) {
             .hero h1 { font-size: 2rem; }
             .tools { grid-template-columns: 1fr; }
-            .stats { flex-direction: column; gap: 30px; }
+            .plans { grid-template-columns: 1fr; }
         }
     </style>
 </head>
 <body>
     <div class="container">
+        <nav>
+            <div class="logo">🛠 DevForge</div>
+            <div class="links">
+                <a href="#tools">Tools</a>
+                <a href="#pricing">Pricing</a>
+                <a href="https://github.com/alinpages/ai-tools">GitHub</a>
+            </div>
+        </nav>
+
         <section class="hero">
-            <h1>AI-Powered Tools for Founders</h1>
-            <p>Free tools for deep research, SEO analysis, and cold outreach. Built by indie hackers, for indie hackers.</p>
+            <h1>Save 10+ Hours/Week on Research & Outreach</h1>
+            <p>AI tools that research markets, audit SEO, and write personalized cold emails. Free to start, pay when you scale.</p>
+            <div class="hero-cta">
+                <a href="https://github.com/alinpages/ai-tools" class="btn btn-primary">Get Free Tools →</a>
+                <a href="#pricing" class="btn btn-outline">See Pricing</a>
+            </div>
         </section>
 
-        <section class="tools">
+        <section class="tools" id="tools">
             <div class="tool-card">
-                <span class="badge">🧠 OpenClaw Skill</span>
-                <h2>Deep Research Agent</h2>
-                <p>AI agent that researches any topic across 10+ sources and delivers structured market analysis.</p>
+                <span class="badge">Free</span>
+                <h2>🧠 Deep Research Agent</h2>
+                <p>AI researches any topic across 10+ sources and delivers a structured report in 5 minutes.</p>
                 <ul class="features">
-                    <li>Searches GitHub, HN, Reddit, Product Hunt</li>
-                    <li>Competitive landscape analysis</li>
-                    <li>Market sizing (TAM/SAM)</li>
+                    <li>GitHub, HN, Reddit, Product Hunt</li>
+                    <li>Competitor landscape + market sizing</li>
                     <li>Opportunity scoring (1-50)</li>
-                    <li>Action plan generation</li>
+                    <li>Actionable action plan</li>
                 </ul>
-                <a href="#" class="btn btn-primary">Install via ClawHub</a>
-                <a href="https://github.com" class="btn btn-outline" style="margin-left: 8px;">GitHub</a>
+                <div class="price">$0 <span>— Open Source</span></div>
+                <a href="https://github.com/alinpages/ai-tools/tree/main/research-skill" class="btn btn-primary">Get on GitHub</a>
             </div>
 
             <div class="tool-card">
-                <span class="badge">📊 OpenClaw Skill</span>
-                <h2>SEO Analyzer</h2>
-                <p>Instant SEO audit for any website. Includes GEO (Generative Engine Optimization) analysis.</p>
+                <span class="badge">Free</span>
+                <h2>📊 SEO Analyzer</h2>
+                <p>Instant SEO audit for any website. Includes GEO optimization for AI citation.</p>
                 <ul class="features">
-                    <li>Full technical SEO audit</li>
-                    <li>Content quality scoring</li>
+                    <li>Full technical + content audit</li>
                     <li>Competitor comparison</li>
-                    <li>GEO optimization check</li>
-                    <li>Actionable quick wins</li>
+                    <li>GEO (Generative Engine Optimization)</li>
+                    <li>Quick wins list</li>
                 </ul>
-                <a href="#" class="btn btn-primary">Install via ClawHub</a>
+                <div class="price">$0 <span>— Open Source</span></div>
+                <a href="https://github.com/alinpages/ai-tools/tree/main/seo-analyzer-skill" class="btn btn-primary">Get on GitHub</a>
             </div>
 
             <div class="tool-card">
-                <span class="badge">⚡ Python Script</span>
-                <h2>Cold Outreach Generator</h2>
-                <p>AI-powered tool that researches companies and generates personalized cold emails.</p>
+                <span class="badge">Free</span>
+                <h2>⚡ Cold Outreach Generator</h2>
+                <p>Researches companies and writes personalized cold emails. Process 100 leads from CSV.</p>
                 <ul class="features">
                     <li>Auto-researches company website</li>
-                    <li>Personalized email generation</li>
-                    <li>Bulk processing from CSV</li>
-                    <li>Uses OpenRouter API</li>
-                    <li>100% free & open source</li>
+                    <li>AI-generated personalized emails</li>
+                    <li>Bulk CSV processing</li>
+                    <li>Python script — runs anywhere</li>
                 </ul>
-                <a href="#" class="btn btn-primary">Get on GitHub</a>
+                <div class="price">$0 <span>— Open Source (needs OpenRouter key)</span></div>
+                <a href="https://github.com/alinpages/ai-tools/tree/main/cold-outreach" class="btn btn-primary">Get on GitHub</a>
             </div>
         </section>
 
-        <section class="stats">
-            <div class="stat">
-                <h3>10+</h3>
-                <p>Data sources per research</p>
-            </div>
-            <div class="stat">
-                <h3>50/50</h3>
-                <p>Opportunity scoring</p>
-            </div>
-            <div class="stat">
-                <h3>$0</h3>
-                <p>Cost to use</p>
+        <section class="how">
+            <h2>How It Works</h2>
+            <div class="steps">
+                <div class="step">
+                    <div class="num">1</div>
+                    <h3>Download Free Tools</h3>
+                    <p>All tools are open source on GitHub. Use them forever, no credit card.</p>
+                </div>
+                <div class="step">
+                    <div class="num">2</div>
+                    <h3>Use Daily</h3>
+                    <p>Research markets, audit websites, send outreach. Save 10+ hours/week.</p>
+                </div>
+                <div class="step">
+                    <div class="num">3</div>
+                    <h3>Need More?</h3>
+                    <p>Custom research, managed outreach, or full SaaS setup — we do it for you.</p>
+                </div>
             </div>
         </section>
 
-        <section class="cta">
-            <h2>Want Custom AI Tools?</h2>
-            <p>We build custom AI agents, automations, and SaaS tools. Fast turnaround, fair pricing.</p>
-            <a href="mailto:hello@devforge.ai" class="btn btn-primary">Get in Touch</a>
+        <section class="pricing" id="pricing">
+            <h2>Done-For-You Services</h2>
+            <p style="color:#888; margin-bottom:30px;">Tools are free. If you want us to do the work — pick a plan.</p>
+            <div class="plans">
+                <div class="plan">
+                    <h3>Research Report</h3>
+                    <div class="price-big">$49 <span>/report</span></div>
+                    <ul>
+                        <li>Deep market research</li>
+                        <li>Competitor analysis</li>
+                        <li>TAM/SAM sizing</li>
+                        <li>Action plan</li>
+                        <li>48h delivery</li>
+                    </ul>
+                    <a href="mailto:alinp94@gmail.com?subject=Research Report Request" class="btn btn-outline">Order</a>
+                </div>
+                <div class="plan featured">
+                    <h3>SEO Audit</h3>
+                    <div class="price-big">$99 <span>/site</span></div>
+                    <ul>
+                        <li>Full technical audit</li>
+                        <li>Content optimization</li>
+                        <li>GEO readiness check</li>
+                        <li>Competitor comparison</li>
+                        <li>Implementation guide</li>
+                    </ul>
+                    <a href="mailto:alinp94@gmail.com?subject=SEO Audit Request" class="btn btn-primary">Order</a>
+                </div>
+                <div class="plan">
+                    <h3>Outreach Campaign</h3>
+                    <div class="price-big">$199 <span>/campaign</span></div>
+                    <ul>
+                        <li>500 leads researched</li>
+                        <li>Personalized emails</li>
+                        <li>3 follow-up sequences</li>
+                        <li>A/B testing</li>
+                        <li>Delivery setup</li>
+                    </ul>
+                    <a href="mailto:alinp94@gmail.com?subject=Outreach Campaign Request" class="btn btn-outline">Order</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="lead">
+            <h2>Get Weekly Market Intel</h2>
+            <p>Free email: top opportunities, trending tools, and AI insights. Every Friday.</p>
+            <form class="lead-form" action="https://formspree.io/f/xgegkzvw" method="POST">
+                <input type="email" name="email" placeholder="your@email.com" required>
+                <button type="submit" class="btn btn-primary">Subscribe</button>
+            </form>
         </section>
     </div>
 
     <footer>
-        <p>Built with 🦞 OpenClaw · All tools are open source · 2026</p>
+        <p>Built with 🦞 OpenClaw · Open Source · <a href="https://github.com/alinpages/ai-tools" style="color:#00ff88;">GitHub</a> · 2026</p>
     </footer>
 </body>
 </html>
